@@ -9,10 +9,15 @@ export function Home() {
     (async function fetchEntry() {
       try {
         const result = await ApiHandler.read(1);
+
         setEntry(result);
       } catch (error) {
         console.error("Failed to fetch stash entry:", error);
-        setEntry({ resCode: "ERR", error: `${error} ` });
+
+        setEntry({
+          resCode: "ERR",
+          error: error instanceof Error ? error.message : String(error)
+        });
       }
     })();
   }, []);
@@ -22,10 +27,16 @@ export function Home() {
       {entry && (
         <div>
           <p>Response Code: {entry.resCode}</p>
-          {entry.id && <p>ID: {entry.id}</p>}
-          {entry.title && <p>Title: {entry.title}</p>}
-          {entry.desc && <p>Description: {entry.desc}</p>}
-          {entry.error && <p>Error message: {entry.error}</p>}
+
+          {entry.resCode === "OK" ? (
+            <>
+              <p>ID: {entry.id}</p>
+              <p>Title: {entry.title}</p>
+              <p>Description: {entry.desc}</p>
+            </>
+          ) : (
+            <p>Error message: {entry.error}</p>
+          )}
         </div>
       )}
     </Page>
