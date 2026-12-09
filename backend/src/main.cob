@@ -59,7 +59,7 @@ PROCEDURE DIVISION.
           WS-API-Args(3) *> Stash Description
       ON OVERFLOW
         *> Display an error for the API to return to the frontend
-        DISPLAY 'ERR|Too Many Arguments' WITH NO ADVANCING
+        DISPLAY 'ERR|Too Many Arguments' UPON STDERR WITH NO ADVANCING
         STOP RUN RETURNING 1
     END-UNSTRING.
 
@@ -78,7 +78,7 @@ PROCEDURE DIVISION.
         PERFORM API-Delete
       WHEN OTHER
         *> Display an error for the API to return to the frontend
-        DISPLAY 'ERR|Invalid Request' WITH NO ADVANCING
+        DISPLAY 'ERR|Invalid Request' UPON STDERR WITH NO ADVANCING
         STOP RUN RETURNING 1
     END-EVALUATE.
 
@@ -99,7 +99,7 @@ PROCEDURE DIVISION.
       *> If the file didn't open (or be created) successfully
       IF WS-Stash-Status NOT = '00' THEN
         *> Display an error for the API to return to the frontend
-        DISPLAY 'ERR|Stash could not be created' WITH NO ADVANCING
+        DISPLAY 'ERR|Stash could not be created' UPON STDERR WITH NO ADVANCING
         STOP RUN RETURNING 1
       END-IF
 
@@ -108,7 +108,7 @@ PROCEDURE DIVISION.
       *> If the file couldn't open successfully
       IF WS-Stash-Status NOT = '00' THEN
         *> Display an error for the API to return to the frontend
-        DISPLAY 'ERR|Stash could not be opened' WITH NO ADVANCING
+        DISPLAY 'ERR|Stash could not be opened' UPON STDERR WITH NO ADVANCING
         STOP RUN RETURNING 1
       END-IF
 
