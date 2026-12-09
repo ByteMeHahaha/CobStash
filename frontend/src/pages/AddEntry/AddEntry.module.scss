@@ -1,4 +1,56 @@
+// Import global variables
+@use "../../globals" as *;
+
 .form {
+  // Form properties
   padding: 1em;
-  border: 1pt solid black; /* Temporary */
+
+  // Nested <fieldset> elements
+  >fieldset {
+    padding: 1em;
+    border: 1.2pt solid $lightBlue;
+
+    // Nested <legend> elements
+    >legend {
+      font-weight: bold;
+      padding: 0 0.5em;
+      text-decoration: underline 1pt $lightBlue;
+      color: $darkBlue;
+    }
+  }
+
+  // All Inputs
+  input,
+  textarea {
+    border: 1pt solid $darkBlue;
+    border-radius: 3pt;
+    display: block;
+    width: 100%;
+    padding: 0.5em;
+    margin-bottom: 1em;
+
+    &:focus {
+      outline: 2px solid $lightBlue;
+    }
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+
+  input[type=submit] {
+    padding: 0.5em;
+    width: 100%;
+    color: $black;
+    background-color: $lightBlue;
+
+    &:hover {
+      color: $lightBlue;
+      background-color: $darkBlue;
+    }
+  }
+
+  textarea {
+    resize: vertical;
+  }
 }
