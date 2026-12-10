@@ -1,7 +1,21 @@
+import { zodResolver } from "@hookform/resolvers/zod";
+import { useForm } from "react-hook-form";
+import { z } from "zod";
 import { Page } from "../../components/Page/Page";
+import { stashSchema } from "../../schemas/stashSchema";
 import styles from "./AddEntry.module.scss";
 
+type FormData = z.infer<typeof stashSchema>;
+
 export function AddEntry() {
+  const {
+    register,
+    handleSubmit,
+    formState: { errors }
+  } = useForm({
+    resolver: zodResolver(stashSchema)
+  });
+
   return (
     <Page headerText="Add Stash Entry">
       <form className={styles.form} onSubmit={e => e.preventDefault()}>
