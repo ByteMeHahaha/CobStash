@@ -8,16 +8,37 @@ export function AddEntry() {
         <fieldset>
           <legend>New Stash Entry</legend>
 
-          <label htmlFor="stash-id">
+          <label htmlFor="stashId">
             Stash ID
           </label>
 
           <input
             type="number"
-            id="stash-id"
-            name="stash-id"
+            id="stashId"
+            name="stashId"
             min="1"
             defaultValue={1}
+          />
+
+          <label htmlFor="title">
+            Title
+          </label>
+
+          <input
+            type="text"
+            id="title"
+            name="title"
+            minLength={1}
+          />
+
+          <label htmlFor="desc">
+
+          </label>
+          <input
+            type="text"
+            id="desc"
+            name="desc"
+            minLength={1}
           />
 
           <input type="submit" value="Submit" />
