@@ -3,11 +3,21 @@ import { z } from "zod";
 // Zod schema for use in forms
 export const stashSchema = z.object({
   // Stash ID
-  stashId: z.coerce.number().int().min(1),
+  stashId: z.coerce
+    // Stash ID must be a number
+    .number({ error: "Stash ID is required" })
+    .int({ error: "Stash ID cannot contain decimals" }) // Ensure stash ID is a decimal
+    .min(1, "Stash ID must be at least 1"), // Ensure a minimum of 1
   // Stash Title
-  title: z.string().trim().min(1).max(20),
+  title: z.string()
+    .trim()
+    .min(1, "Title must be at least 1 character")
+    .max(20, "Title too long! Must be no longer than 20 characters"),
   // Stash description
-  desc: z.string().trim().min(1).max(100)
+  desc: z.string()
+    .trim()
+    .min(1, "Description must be at least 1 character")
+    .max(100, "Description too long! Must be no longer than 100 characters")
 });
 
 // Stash Types
