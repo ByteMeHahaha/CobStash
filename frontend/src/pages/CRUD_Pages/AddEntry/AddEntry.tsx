@@ -10,7 +10,7 @@ export function AddEntry() {
     register,
     handleSubmit,
     formState: { errors }
-} = useForm<StashInput, any, Stash>({
+  } = useForm<StashInput, any, Stash>({
     // Allows Zod to be used
     resolver: zodResolver(stashSchema)
   });
