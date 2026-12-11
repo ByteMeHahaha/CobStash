@@ -2,7 +2,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import { Page } from "../../../components/Page/Page";
 import { type Stash, type StashInput, stashSchema } from "../../../schemas/stashSchema";
-import styles from "./AddEntry.module.scss";
+import styles from "../FormStyles.module.scss";
 
 export function AddEntry() {
   const {
