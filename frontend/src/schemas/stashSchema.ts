@@ -10,12 +10,12 @@ export const stashSchema = z.object({
     .min(1, "Stash ID must be at least 1"), // Ensure a minimum of 1
   // Stash Title
   title: z.string()
-    .trim()
+    .trim() // Trim trailing and leading whitespace
     .min(1, "Title must be at least 1 character")
     .max(20, "Title too long! Must be no longer than 20 characters"),
   // Stash description
   desc: z.string()
-    .trim()
+    .trim() // Trim trailing and leading whitespace
     .min(1, "Description must be at least 1 character")
     .max(100, "Description too long! Must be no longer than 100 characters")
 });

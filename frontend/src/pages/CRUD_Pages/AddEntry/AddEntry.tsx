@@ -11,7 +11,7 @@ export function AddEntry() {
     handleSubmit,
     formState: { errors }
   } = useForm<StashInput, any, Stash>({
-    // Allows Zod to be used
+    // Allows Zod to be used with React Hook Form
     resolver: zodResolver(stashSchema)
   });
 
