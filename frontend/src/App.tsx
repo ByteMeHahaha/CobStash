@@ -1,5 +1,5 @@
 import { Route, Routes } from "react-router-dom";
-import { AddEntry } from "./pages/AddEntry/AddEntry";
+import { AddEntry } from "./pages/CRUD_Pages/AddEntry/AddEntry";
 import { Home } from "./pages/Home/Home";
 import { NoPage } from "./pages/NoPage/NoPage";
 
