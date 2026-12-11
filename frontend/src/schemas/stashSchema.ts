@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-// Zod schema for use in forms
+// Stash Zod schema for use in forms
 export const stashSchema = z.object({
   // Stash ID
   stashId: z.coerce
