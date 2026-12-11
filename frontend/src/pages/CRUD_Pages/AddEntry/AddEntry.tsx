@@ -5,55 +5,81 @@ import { type Stash, type StashInput, stashSchema } from "../../../schemas/stash
 import styles from "../FormStyles.module.scss";
 
 export function AddEntry() {
+  // React Hook Form handler
   const {
     register,
     handleSubmit,
     formState: { errors }
-  } = useForm<StashInput, any, Stash>({
+} = useForm<StashInput, any, Stash>({
+    // Allows Zod to be used
     resolver: zodResolver(stashSchema)
   });
 
+  const submitHandler = (data: Stash) => {
+    // Temporary code
+    window.alert(`OK|${data.stashId}`);
+  };
+
   return (
     <Page headerText="Add Stash Entry">
-      <form className={styles.form} onSubmit={e => e.preventDefault()}>
+      <form className={styles.form} onSubmit={handleSubmit(submitHandler)}>
         <fieldset>
           <legend>New Stash Entry</legend>
 
           <label htmlFor="stashId">
-            Stash ID
+            Stash ID{errors.stashId && <span className={styles.errorLabel}>*</span>}
           </label>
 
           <input
             type="number"
-            id="stashId"
-            name="stashId"
-            min="1"
-            defaultValue={1}
+            {...register("stashId", {
+              required: true,
+              min: 1,
+              valueAsNumber: true
+            })}
           />
+
+          {errors.stashId && (
+              <span className={styles.errorMsg}>Error: {errors.stashId.message}</span>
+          )}
 
           <label htmlFor="title">
-            Title
+            Title{errors.title && <span className={styles.errorLabel}>*</span>}
           </label>
 
           <input
             type="text"
-            id="title"
-            name="title"
-            minLength={1}
+            {...register("title", {
+              required: true,
+              minLength: 1,
+              maxLength: 20
+            })}
           />
+
+          {errors.title && (
+            <span className={styles.errorMsg}>{errors.title.message}</span>
+          )}
 
           <label htmlFor="desc">
-            Description
+            Description{errors.desc && <span className={styles.errorLabel}>*</span>}
           </label>
+
           <input
             type="text"
-            id="desc"
-            name="desc"
-            minLength={1}
+            {...register("desc", {
+              required: true,
+              minLength: 1,
+              maxLength: 100
+            })}
           />
 
-          <input type="submit" value="Submit" />
+          {errors.desc && (
+            <span className={styles.errorMsg}>{errors.desc.message}</span>
+          )}
+
         </fieldset>
+
+        <input type="submit" value="Submit" />
       </form>
     </Page>
   );

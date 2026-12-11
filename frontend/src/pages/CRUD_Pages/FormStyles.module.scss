@@ -18,6 +18,25 @@
     }
   }
 
+  // Form input elements
+  label,
+  input,
+  textarea {
+    // Prevents error message from being inline with the labels
+    display: block;
+  }
+
+  label {
+    font-weight: bold;
+    // Adds extra space between previous input and its error message
+    margin-top: 1em;
+
+    // Prevents extra space before first form input
+    &:first-of-type {
+      margin-top: 0;
+    }
+  }
+
   // All Inputs
   input,
   textarea {
@@ -42,14 +61,30 @@
     width: 100%;
     color: $black;
     background-color: $lightBlue;
+    margin-top: 1em;
 
     &:hover {
-      color: $lightBlue;
+      color: aliceblue;
       background-color: $darkBlue;
     }
   }
 
   textarea {
     resize: vertical;
+  }
+}
+
+// The "*" after the label of the erroneous input
+.errorLabel {
+  color: red;
+}
+
+// Error message paragraphs
+.errorMsg {
+  font-style: italic;
+
+  &::before {
+    color: red;
+    content: "* ";
   }
 }
