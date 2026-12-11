@@ -10,5 +10,6 @@ export const stashSchema = z.object({
   desc: z.string().trim().min(1).max(100)
 });
 
-// Stash Type
-export type Stash = z.infer<typeof stashSchema>;
+// Stash Types
+export type StashInput = z.input<typeof stashSchema>;
+export type Stash = z.output<typeof stashSchema>;
