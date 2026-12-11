@@ -43,7 +43,7 @@ export function AddEntry() {
           />
 
           <label htmlFor="desc">
-
+            Description
           </label>
           <input
             type="text"
