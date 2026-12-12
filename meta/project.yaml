@@ -1,7 +1,7 @@
 project-meta:
   project-name: CobStash
   date-started: 2026-09-16
-  last-updated: 2026-11-22
+  last-updated: 2026-12-12
   languages:
     - COBOL (GnuCOBOL Backend)
     - TypeScript (API + Frontend)
@@ -10,17 +10,17 @@ project-meta:
     - Bash (Backend build and lint scripts)
     - Markdown (Documentation)
     - JSON (Postman API testing)
-  status: Experimental
+  status: Work-in-Progress
   package-manager: npm
   license: MIT
-  version: 0.0.3
+  version: 0.1.0
 
 build:
   dev-environments:
     - Ubuntu (WSL)
   test-environments:
     - Ubuntu (WSL) (Backend)
-    - Postman
+    - Postman (API)
     - Mozilla Firefox (Frontend)
   target-platforms:
     - Any platform with Docker

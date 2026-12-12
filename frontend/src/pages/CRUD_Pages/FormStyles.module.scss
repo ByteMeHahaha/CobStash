@@ -1,0 +1,90 @@
+@use "../../globals" as *;
+
+.form {
+  // Form properties
+  padding: 1em;
+
+  // Nested <fieldset> elements
+  >fieldset {
+    padding: 1em;
+    border: 1.2pt solid $lightBlue;
+
+    // Nested <legend> elements
+    >legend {
+      font-weight: bold;
+      padding: 0 0.5em;
+      text-decoration: underline 1pt $lightBlue;
+      color: $darkBlue;
+    }
+  }
+
+  // Form input elements
+  label,
+  input,
+  textarea {
+    // Prevents error message from being inline with the labels
+    display: block;
+  }
+
+  label {
+    font-weight: bold;
+    // Adds extra space between previous input and its error message
+    margin-top: 1em;
+
+    // Prevents extra space before first form input
+    &:first-of-type {
+      margin-top: 0;
+    }
+  }
+
+  // All Inputs
+  input,
+  textarea {
+    border: 1pt solid $darkBlue;
+    border-radius: 3pt;
+    display: block;
+    width: 100%;
+    padding: 0.5em;
+    margin-bottom: 1em;
+
+    &:focus {
+      outline: 2px solid $lightBlue;
+    }
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+
+  input[type=submit] {
+    padding: 0.5em;
+    width: 100%;
+    color: $black;
+    background-color: $lightBlue;
+    margin-top: 1em;
+
+    &:hover {
+      color: aliceblue;
+      background-color: $darkBlue;
+    }
+  }
+
+  textarea {
+    resize: vertical;
+  }
+}
+
+// The "*" after the label of the erroneous input
+.errorLabel {
+  color: red;
+}
+
+// Error message paragraphs
+.errorMsg {
+  font-style: italic;
+
+  &::before {
+    color: red;
+    content: "* ";
+  }
+}
