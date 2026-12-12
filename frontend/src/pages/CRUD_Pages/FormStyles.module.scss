@@ -4,10 +4,15 @@
   // Form properties
   padding: 1em;
 
+  >hr {
+    border: 1.2pt solid $darkBlue;
+  }
+
   // Nested <fieldset> elements
   >fieldset {
     padding: 1em;
     border: 1.2pt solid $lightBlue;
+    margin: 1em 0;
 
     // Nested <legend> elements
     >legend {
