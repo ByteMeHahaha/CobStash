@@ -27,12 +27,14 @@ export function AddEntry() {
           <legend>New Stash Entry</legend>
 
           <label htmlFor="stashId">
+            {/* Description label and a validity indicator */}
             Stash ID{errors.stashId && <span className={styles.errorLabel}>*</span>}
           </label>
 
           <input
             type="number"
             {...register("stashId", {
+              // Stash ID validation rules
               required: true,
               min: 1,
               valueAsNumber: true
@@ -40,10 +42,14 @@ export function AddEntry() {
           />
 
           {errors.stashId && (
-              <span className={styles.errorMsg}>Error: {errors.stashId.message}</span>
+            // Stash ID validation message
+            <span className={styles.errorMsg}>
+              Error: {errors.stashId.message}
+            </span>
           )}
 
           <label htmlFor="title">
+            {/* Title label and a validity indicator */}
             Title{errors.title && <span className={styles.errorLabel}>*</span>}
           </label>
 
@@ -61,24 +67,27 @@ export function AddEntry() {
           )}
 
           <label htmlFor="desc">
+            {/* Description label and a validity indicator */}
             Description{errors.desc && <span className={styles.errorLabel}>*</span>}
           </label>
 
           <input
             type="text"
             {...register("desc", {
+              // Description validation rules
               required: true,
               minLength: 1,
               maxLength: 100
             })}
           />
 
+          {/* Description validation message */}
           {errors.desc && (
             <span className={styles.errorMsg}>{errors.desc.message}</span>
           )}
-
         </fieldset>
 
+        {/* Submit button */}
         <input type="submit" value="Submit" />
       </form>
     </Page>
