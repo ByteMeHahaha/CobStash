@@ -4,7 +4,7 @@ import formStyles from "../FormStyles.module.scss";
 export function ReadEntry() {
   return (
     <Page headerText="Read Stash Entry">
-      <form className={formStyles.form}>
+      <form className={formStyles.form} onSubmit={e => e.preventDefault()}>
         <fieldset>
           <legend>Read Entry</legend>
           <input type="submit" value="Submit" />
